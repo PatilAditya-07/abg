@@ -69,3 +69,5 @@ To undo that call exactly, I would need the old register values and the bytes ov
 
 - [Linux ptrace manual](https://man7.org/linux/man-pages/man2/ptrace.2.html)
 - [Linux waitpid manual](https://man7.org/linux/man-pages/man2/waitpid.2.html)
+- [Linux signals manual](https://man7.org/linux/man-pages/man7/signal.7.html)
+- [My minimal unix shell: ash](https://github.com/PatilAditya-07/ash_m4shell)
