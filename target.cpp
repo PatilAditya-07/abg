@@ -1,4 +1,4 @@
-#include <cstdio>
+#include <iostream>
 
 int square(int x) {
     int result = x * x;
@@ -14,6 +14,6 @@ int compute(int x) {
 int main() {
     asm volatile("int3");
     int answer = compute(4);
-    std::printf("Answer = %d\n", answer);
+    cout << "Answer: " << answer << endl;
     return 0;
 }
