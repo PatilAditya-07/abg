@@ -22,7 +22,7 @@ void inspect(pid_t pid) {
          << "RBP: 0x" << regs.rbp << "    RAX: 0x" << regs.rax << '\n'
          << dec;
 
-    // A successful read can also return -1.
+    // a successful read can also return -1.
     errno = 0;
     long word = ptrace(PTRACE_PEEKDATA, pid, reinterpret_cast<void*>(regs.rsp), nullptr);
     if (word == -1 && errno != 0) {
@@ -54,7 +54,7 @@ int main(int argc, char** argv) {
         _exit(67);
     }
 
-    // Only the parent ignores Ctrl+C. The child's SIGINT produces a trace stop.
+    // only the parent ignores Ctrl+C. The child's SIGINT produces a trace stop.
     struct sigaction sa{};
     sa.sa_handler = SIG_IGN;
     sigemptyset(&sa.sa_mask);
@@ -99,7 +99,7 @@ int main(int argc, char** argv) {
 
         inspect(pid);
 
-        // Consume debugger traps and pause requests. Forward other signals on resume.
+        // ignore debugger traps and pause requests, deliver other signals on resume.
         int pending = (sig == SIGTRAP || sig == SIGINT || sig == SIGSTOP) ? 0 : sig;
         while (true) {
             cout << "abg> " << flush;
