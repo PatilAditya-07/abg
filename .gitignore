@@ -1,0 +1,6 @@
+/abg
+/target
+*.o
+*.zip
+/core
+/core.*
